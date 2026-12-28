@@ -17,8 +17,9 @@ and the customer gets an e-mail and an invoice.
 - **In this repository:** [docs/ikarita/](docs/ikarita/README.md) has one page for
   each part of the code: what it does, what it uses and what uses it. ikarita writes
   these pages at each commit.
-- **As a picture:** clone the repository, [install ikarita](https://ikarita.dev), and
-  run `ikarita open`.
+- **As a picture:** [open the live map](https://ikarita.dev/example). For the map of your
+  own copy, clone the repository, [install ikarita](https://ikarita.dev), and run
+  `ikarita open`.
 - **In a pull request:** [this example](https://github.com/ikarita-dev/bike-workshop/pull/1)
   changes how a repair ends. The comment of ikarita names the changed parts and the
   URLs to check.
