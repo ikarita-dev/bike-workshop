@@ -7,7 +7,9 @@ import { endRepair } from "@/db/repairs";
 import { sendBikeReady } from "@/lib/mail";
 
 export async function finishRepair(form: FormData) {
-  const repair = await endRepair(Number(form.get("id")));
+  const id = Number(form.get("id"));
+  const repair = await endRepair(id);
+  if (!repair) redirect(`/repairs/${id}`);
   const invoice = await addInvoice(repair.id);
   await sendBikeReady(repair.id);
   redirect(`/invoices/${invoice}`);

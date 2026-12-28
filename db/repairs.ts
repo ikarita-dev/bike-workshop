@@ -1,5 +1,5 @@
 // The repairs, from the start to the end.
-import { eq, ne } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import { db } from "./client";
 import { repairs } from "./schema";
 
@@ -15,7 +15,8 @@ export async function addRepair(bike: number, work: string) {
   return repair.id;
 }
 
+// Gives null when the repair is not open any more: it ends one time.
 export async function endRepair(id: number) {
-  const [repair] = await db.update(repairs).set({ status: "done" }).where(eq(repairs.id, id)).returning();
-  return repair;
+  const [repair] = await db.update(repairs).set({ status: "done" }).where(and(eq(repairs.id, id), eq(repairs.status, "open"))).returning();
+  return repair ?? null;
 }
