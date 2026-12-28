@@ -3,9 +3,7 @@
   "private": true,
   "description": "The repairs, the bikes and the invoices of a small bike workshop.",
   "license": "MIT OR Apache-2.0",
-  "engines": {
-    "node": ">=20.9"
-  },
+  "engines": { "node": ">=20.9" },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -18,7 +16,8 @@
     "nodemailer": "^11.4.1",
     "postgres": "^3.4.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

@@ -28,8 +28,13 @@ Open <http://localhost:3000>. Log in with `mechanic@example.com` and the code
 `123456`. The first start of the database makes the tables and some invented data.
 To work on the code, use `npm run dev` in place of the last two commands.
 
-E-mails are off until you set `SMTP_URL` and `MAIL_FROM` in `.env`. The app says so on
-the page of a repair.
+Payments and e-mails are off until you set their keys in `.env`. The app says so on
+the pages of an invoice and of a repair:
+
+| To turn on | Set |
+| --- | --- |
+| Payments by card (Stripe) | `STRIPE_SECRET_KEY`. Send the event `checkout.session.completed` to `/api/payments`, and set `STRIPE_WEBHOOK_SECRET` |
+| E-mails to the customers | `SMTP_URL` and `MAIL_FROM` |
 
 Do not use this app for a real shop. The login is only an example: the app looks if
 the browser has a session, not if the session is valid.
