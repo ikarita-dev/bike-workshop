@@ -1,7 +1,7 @@
 ---
 type: Readme
 title: bike-workshop
-description: "An example app for ikarita: a small bike workshop in Next.js, with its map in the repository."
+description: "An example app for ikarita: a small bike workshop in Next.js, with its map in the repository and a pull request that shows the comment of ikarita."
 ---
 
 # Bike workshop
@@ -19,6 +19,9 @@ and the customer gets an e-mail and an invoice.
   these pages at each commit.
 - **As a picture:** clone the repository, [install ikarita](https://ikarita.dev), and
   run `ikarita open`.
+- **In a pull request:** [this example](https://github.com/ikarita-dev/bike-workshop/pull/1)
+  changes how a repair ends. The comment of ikarita names the changed parts and the
+  URLs to check.
 
 ## Start the app
 
