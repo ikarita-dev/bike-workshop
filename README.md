@@ -1,0 +1,40 @@
+---
+type: Readme
+title: bike-workshop
+description: "An example app for ikarita: a small bike workshop in Next.js."
+---
+
+# Bike workshop
+
+Maintained by adusingi. AI tools wrote much of the code.
+
+This is an example for [ikarita](https://ikarita.dev), the map of your code. It is
+no real shop. The app is small, but it runs: a mechanic starts a repair, ends it,
+and the customer gets an e-mail and an invoice.
+
+## Start the app
+
+You need Node.js 20.9 or later, and Docker for the database.
+
+```sh
+cp .env.example .env
+docker compose up --wait
+npm ci
+npm run build
+npm start
+```
+
+Open <http://localhost:3000>. Log in with `mechanic@example.com` and the code
+`123456`. The first start of the database makes the tables and some invented data.
+To work on the code, use `npm run dev` in place of the last two commands.
+
+E-mails are off until you set `SMTP_URL` and `MAIL_FROM` in `.env`. The app says so on
+the page of a repair.
+
+Do not use this app for a real shop. The login is only an example: the app looks if
+the browser has a session, not if the session is valid.
+
+## Licence
+
+Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the
+[MIT license](LICENSE-MIT), at your option.

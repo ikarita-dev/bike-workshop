@@ -1,0 +1,30 @@
+{
+  "name": "bike-workshop",
+  "private": true,
+  "description": "The repairs, the bikes and the invoices of a small bike workshop.",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "next": "^16.5.3",
+    "nodemailer": "^11.4.1",
+    "postgres": "^3.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

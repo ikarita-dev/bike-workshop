@@ -1,0 +1,22 @@
+# The database for this computer. The first start makes the tables and the
+# invented data; "docker compose down --volumes" forgets them.
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: workshop
+      POSTGRES_PASSWORD: workshop
+      POSTGRES_DB: workshop
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - ./db/tables.sql:/docker-entrypoint-initdb.d/1-tables.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql:ro
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "workshop"]
+      interval: 1s
+      retries: 60
+
+volumes:
+  data:
