@@ -1,7 +1,7 @@
 ---
 type: Readme
 title: bike-workshop
-description: "An example app for ikarita: a small bike workshop in Next.js."
+description: "An example app for ikarita: a small bike workshop in Next.js, with its map in the repository."
 ---
 
 # Bike workshop
@@ -11,6 +11,14 @@ Maintained by adusingi. AI tools wrote much of the code.
 This is an example for [ikarita](https://ikarita.dev), the map of your code. It is
 no real shop. The app is small, but it runs: a mechanic starts a repair, ends it,
 and the customer gets an e-mail and an invoice.
+
+## See the map
+
+- **In this repository:** [docs/ikarita/](docs/ikarita/README.md) has one page for
+  each part of the code: what it does, what it uses and what uses it. ikarita writes
+  these pages at each commit.
+- **As a picture:** clone the repository, [install ikarita](https://ikarita.dev), and
+  run `ikarita open`.
 
 ## Start the app
 
