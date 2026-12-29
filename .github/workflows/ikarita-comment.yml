@@ -17,7 +17,7 @@ jobs:
     permissions:
       contents: read
     env:
-      IKARITA_VERSION: "0.1.0-alpha.47"
+      IKARITA_VERSION: "0.1.0-alpha.54"
     steps:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache
@@ -34,16 +34,23 @@ jobs:
           fetch-depth: 2
       - name: Make the text
         shell: bash
+        env:
+          # The link to the map. The job of a fork sends nothing.
+          LINK: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'yes' || '' }}
         run: |
           # The text goes to files and to the summary, never to the log: a line of the
           # log can be a command for the runner, and the text has names of the code.
           folder="$RUNNER_TEMP/comment"
           notes="$RUNNER_TEMP/notes.txt"
           mkdir -p "$folder"
-          if ikarita comment > "$folder/text.md" 2> "$notes"; then
+          if ikarita comment ${LINK:+--link} > "$folder/text.md" 2> "$notes"; then
             if [ -s "$folder/text.md" ]; then
               echo text > "$folder/state"
               cat "$folder/text.md" >> "$GITHUB_STEP_SUMMARY"
+              # Why the comment has no link, if so. The notes never have the link.
+              if [ -n "$LINK" ] && [ -s "$notes" ]; then
+                { echo; sed 's/^/    /' "$notes"; } >> "$GITHUB_STEP_SUMMARY"
+              fi
             else
               echo nothing > "$folder/state"
               echo "No part of the app changed." >> "$GITHUB_STEP_SUMMARY"

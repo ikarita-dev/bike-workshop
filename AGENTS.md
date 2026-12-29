@@ -1,4 +1,4 @@
-<!-- ikarita:start 0.1.0-alpha.47 -->
+<!-- ikarita:start 0.1.0-alpha.54 -->
 ## The map of this repository (ikarita)
 
 `docs/ikarita/` is the map of the architecture of this repository. The tool
